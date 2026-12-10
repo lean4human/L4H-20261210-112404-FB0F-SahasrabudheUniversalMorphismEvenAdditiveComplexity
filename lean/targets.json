@@ -24,6 +24,30 @@
           "value": "论文已用广义斯特姆词实现偶数常值。此问检验产生奇数常值的通用输入态射构造能否实现正偶数常值。"
         }
       },
+      "review": {
+        "boundary_cases": "The input and output are zero-indexed. Empty codewords cause zero increments, and unboundedness excludes a finite concatenation. Length one is tested and length zero is excluded.",
+        "correspondence": {
+          "conclusion": "Existential witnesses must give the same positive even cardinality 2*k for every positive factor length. TrureTuring’s fixed result addresses the negative direction of this proposition.",
+          "correspondence": "The English and Chinese statement and assumptions agree on the domains, index bounds, cardinality and order of quantifiers. The README prose and the target definitions express these same obligations.",
+          "definitions": "UniversalInput encodes contiguous occurrence of every finite source list. IsMorphicImage implements infinite concatenation, and factorSum, sumSet and additiveComplexity use the distinct integer sums of contiguous output factors.",
+          "hypotheses": "The finite nonempty source alphabet, one-sided input, integer codewords, and unbounded cumulative boundaries are preserved. Erasing codewords are admitted whenever the result is infinite.",
+          "reviewer": "site-review-2YfG5yJTTLIR12ZHkSZbUs8oQdIr_86Jl9dTi4qdECg",
+          "scope": "The registered scope is the universal-input reading of the construction question. Theorem 2 settles recurrent existence via generalized Sturmian words, and the §5 shifted-family question is a separately located item.",
+          "source_statement": "The frozen statement explicitly takes the universal-input finite-morphism reading of the first question in Sahasrabudhe’s §5. The paper asks whether “a construction of this form” can yield fixed even complexity."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the predicates locally. The fixed TrureTuring module is only used by Solution.lean to prove the negation at the same target digest.",
+        "domains": "Input letters range over a finite nonempty type at universe u. Natural numbers index the input, output and boundaries. Integer output symbols belong to the finite union of the finitely many codeword lists.",
+        "evidence": {
+          "audit_sha256": "8a690ce1e450ec8b10e24921dbd8102de670a4c6a470c434fc6d09f6e5b40614",
+          "owner_pull_request": 1,
+          "proposal_sha256": "66c9c51a5e43a121b60083689d88a66e3daf562410ee8896a761f6aa4727af7f"
+        },
+        "nonvacuity": "A one-letter universal input mapped to the singleton list [0] yields the constant zero output and boundaries b(i)=i. This witnesses structural feasibility of the domain.",
+        "preparer": "site-publication-cacb5bc47ed4e284fe5dabe6e28daee6032d0431",
+        "reviewer": "site-review-2YfG5yJTTLIR12ZHkSZbUs8oQdIr_86Jl9dTi4qdECg",
+        "source_sha256": "3a75854885dca82f929a67e5003501126fd9b4570b43123ac7b537cdb5808830",
+        "target_digest": "d762414b93fd542aa9011c270361c24cac871e68a30eabaf4b4b1d7bc6010d87"
+      },
       "source": {
         "authors": [
           "Julian Sahasrabudhe"
@@ -34,7 +58,7 @@
         "revision": "cacb5bc47ed4e284fe5dabe6e28daee6032d0431",
         "sha256": "3a75854885dca82f929a67e5003501126fd9b4570b43123ac7b537cdb5808830"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d762414b93fd542aa9011c270361c24cac871e68a30eabaf4b4b1d7bc6010d87"
     }
   }
