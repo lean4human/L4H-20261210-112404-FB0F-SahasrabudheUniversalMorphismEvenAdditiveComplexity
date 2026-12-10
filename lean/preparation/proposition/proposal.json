@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a finite nonempty alphabet. Call a one-sided infinite word $w:\\mathbb{N}\\to A$ universal if every finite word over $A$ occurs in $w$ as a contiguous factor.",
+      "id": "universal-input",
+      "lean_fragment": "def Sahas2015.wordFactor {α : Type u} (w : ℕ → α) (n i : ℕ) : Fin n → α :=\n  fun j => w (i + j)\n\n/-- Every finite source word occurs as a contiguous factor. -/\ndef Sahas2015.UniversalInput {α : Type u} (w : ℕ → α) : Prop :=\n  ∀ v : List α, ∃ i : ℕ, List.ofFn (Sahas2015.wordFactor w v.length i) = v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Codewords may be empty. The concatenation is specified by nondecreasing cumulative lengths $b_i$ with $b_0=0$, $b_{i+1}=b_i+|\\varphi(w_i)|$ and unbounded $b_i$. For every $0\\le j<|\\varphi(w_i)|$ the symbol $y_{b_i+j}$ is the $j$-th symbol of $\\varphi(w_i)$, indexed from zero.",
+      "id": "finite-codewords-and-infinite-output",
+      "lean_fragment": "def Sahas2015.IsMorphicImage {α : Type u} (w : ℕ → α) (φ : α → List ℤ)\n    (y : ℕ → ℤ) : Prop :=\n  ∃ b : ℕ → ℕ,\n    b 0 = 0 ∧\n    Monotone b ∧\n    (∀ i : ℕ, b (i + 1) = b i + (φ (w i)).length) ∧\n    (∀ N : ℕ, ∃ i : ℕ, N < b i) ∧\n    (∀ (i j : ℕ) (h : j < (φ (w i)).length),\n      y (b i + j) = (φ (w i)).get ⟨j, h⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive factor length $n$, let\n$$S_n(y)=\\left\\{\\sum_{j=0}^{n-1} y_{i+j}: i\\in\\mathbb{N}\\right\\}.$$",
+      "id": "contiguous-factor-sums",
+      "lean_fragment": "def Sahas2015.factorSum (y : ℕ → ℤ) (n i : ℕ) : ℤ :=\n  ∑ j : Fin n, y (i + j)\n\ndef Sahas2015.sumSet (y : ℕ → ℤ) (n : ℕ) : Set ℤ :=\n  {z | ∃ i : ℕ, Sahas2015.factorSum y n i = z}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The additive complexity at length $n$ is $|S_n(y)|$.",
+      "id": "distinct-sum-cardinality",
+      "lean_fragment": "noncomputable def Sahas2015.additiveComplexity (y : ℕ → ℤ) (n : ℕ) : ℕ :=\n  (Sahas2015.sumSet y n).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist such an alphabet $A$, universal word $w$, morphism $\\varphi$ and infinite output $y$, and an integer $k\\ge 1$, such that $|S_n(y)|=2k$ for every $n\\ge 1$? This is the universal-input finite-morphism interpretation of Sahasrabudhe’s first question in §5.",
+      "id": "registered-even-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (α : Type u) (_ : Fintype α) (_ : Nonempty α)\n    (w : ℕ → α) (φ : α → List ℤ) (y : ℕ → ℤ),\n    Sahas2015.UniversalInput w ∧\n    Sahas2015.IsMorphicImage w φ y ∧\n    ∃ k : ℕ, 0 < k ∧ ∀ n : ℕ, 0 < n → Sahas2015.additiveComplexity y n = 2 * k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cacb5bc47ed4e284fe5dabe6e28daee6032d0431",
+  "reading": {
+    "en": {
+      "contribution": "The target states the affirmative existence question for universal inputs, arbitrary finite integer codewords and an infinite output. The registered upstream result supplies a disproof of that proposition.",
+      "credit": "Julian Sahasrabudhe posed the question in INTEGERS 15 (2015), A30, §5, p. 7, and credits Banero for the odd construction. TrureTuring gives the registered finite-morphism obstruction at the fixed revision.",
+      "motivation": "The paper realizes every additive complexity constant greater than one through generalized Sturmian words. Its first further question asks whether Banero’s enumeration and morphism method can produce a positive even constant.",
+      "statement": "Let $A$ be a finite nonempty alphabet. Call a one-sided infinite word $w:\\mathbb{N}\\to A$ universal if every finite word over $A$ occurs in $w$ as a contiguous factor. A morphism $\\varphi$ assigns each letter of $A$ a finite word of integers. Its output $y:\\mathbb{N}\\to\\mathbb{Z}$ is the concatenation $\\varphi(w_0)\\varphi(w_1)\\cdots$, provided the concatenation is infinite.\n\nFor a positive factor length $n$, let\n$$S_n(y)=\\left\\{\\sum_{j=0}^{n-1} y_{i+j}: i\\in\\mathbb{N}\\right\\}.$$\nThe additive complexity at length $n$ is $|S_n(y)|$.\n\nDo there exist such an alphabet $A$, universal word $w$, morphism $\\varphi$ and infinite output $y$, and an integer $k\\ge 1$, such that $|S_n(y)|=2k$ for every $n\\ge 1$? This is the universal-input finite-morphism interpretation of Sahasrabudhe’s first question in §5.",
+      "title": "Sahasrabudhe’s question on universal-input morphisms and constant even additive complexity"
+    },
+    "zh": {
+      "contribution": "目标将通用输入、有限整数码字与无限输出下的存在性固定为 Lean 命题。已登记的上游声明给出该命题的否证。",
+      "credit": "Julian Sahasrabudhe 在 2015 年 INTEGERS 论文第 5 节第 7 页提出此问，并将奇数构造归于 Banero。登记范围内的有限态射障碍由 TrureTuring 的固定提交给出。",
+      "motivation": "论文以广义斯特姆词实现所有大于一的加法复杂度常值。第一问追问 Banero 枚举有限词再施加态射的方法能否产生正偶数常值。",
+      "statement": "设 $A$ 为有限非空字母表。若 $A$ 上的每个有限词都作为连续因子出现在单侧无限词 $w:\\mathbb{N}\\to A$ 中，则称 $w$ 为通用词。态射 $\\varphi$ 为 $A$ 的每个字母指定一个有限整数词。若依次拼接 $\\varphi(w_0)\\varphi(w_1)\\cdots$ 得到无限词，则记其输出为 $y:\\mathbb{N}\\to\\mathbb{Z}$。\n\n对于正因子长度 $n$，记\n$$S_n(y)=\\left\\{\\sum_{j=0}^{n-1} y_{i+j}: i\\in\\mathbb{N}\\right\\}.$$\n长度 $n$ 的加法复杂度为 $|S_n(y)|$。\n\n是否存在满足上述条件的字母表 $A$、通用词 $w$、态射 $\\varphi$、无限输出 $y$ 和整数 $k\\ge 1$，使得每个 $n\\ge 1$ 都有 $|S_n(y)|=2k$？这是萨哈斯拉布德第 5 节第一问在通用输入及有限码字态射下的表述。",
+      "title": "萨哈斯拉布德关于通用输入态射与恒定偶数加法复杂度的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112404-FB0F-SahasrabudheUniversalMorphismEvenAdditiveComplexity",
+  "review_scope": {
+    "boundary_cases": "The input and output are zero-indexed. Empty codewords cause zero increments, and unboundedness excludes a finite concatenation. Length one is tested and length zero is excluded.",
+    "correspondence": {
+      "conclusion": "Existential witnesses must give the same positive even cardinality 2*k for every positive factor length. TrureTuring’s fixed result addresses the negative direction of this proposition.",
+      "correspondence": "The English and Chinese statement and assumptions agree on the domains, index bounds, cardinality and order of quantifiers. The README prose and the target definitions express these same obligations.",
+      "definitions": "UniversalInput encodes contiguous occurrence of every finite source list. IsMorphicImage implements infinite concatenation, and factorSum, sumSet and additiveComplexity use the distinct integer sums of contiguous output factors.",
+      "hypotheses": "The finite nonempty source alphabet, one-sided input, integer codewords, and unbounded cumulative boundaries are preserved. Erasing codewords are admitted whenever the result is infinite.",
+      "reviewer": "site-review-2YfG5yJTTLIR12ZHkSZbUs8oQdIr_86Jl9dTi4qdECg",
+      "scope": "The registered scope is the universal-input reading of the construction question. Theorem 2 settles recurrent existence via generalized Sturmian words, and the §5 shifted-family question is a separately located item.",
+      "source_statement": "The frozen statement explicitly takes the universal-input finite-morphism reading of the first question in Sahasrabudhe’s §5. The paper asks whether “a construction of this form” can yield fixed even complexity."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the predicates locally. The fixed TrureTuring module is only used by Solution.lean to prove the negation at the same target digest.",
+    "domains": "Input letters range over a finite nonempty type at universe u. Natural numbers index the input, output and boundaries. Integer output symbols belong to the finite union of the finitely many codeword lists.",
+    "nonvacuity": "A one-letter universal input mapped to the singleton list [0] yields the constant zero output and boundaries b(i)=i. This witnesses structural feasibility of the domain.",
+    "preparer": "site-publication-cacb5bc47ed4e284fe5dabe6e28daee6032d0431",
+    "reviewer": "site-review-2YfG5yJTTLIR12ZHkSZbUs8oQdIr_86Jl9dTi4qdECg",
+    "source_sha256": "3a75854885dca82f929a67e5003501126fd9b4570b43123ac7b537cdb5808830",
+    "target_digest": "d762414b93fd542aa9011c270361c24cac871e68a30eabaf4b4b1d7bc6010d87"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julian Sahasrabudhe"
+    ],
+    "locator": "§5 “Some Further Questions”, p. 7 (PDF page 7), first paragraph and its final question.",
+    "path": "README.md",
+    "prior_credit": "Sahasrabudhe posed the question after describing Banero’s odd-complexity construction. Theorem 2 in the same paper attains all constants greater than one by a generalized Sturmian construction. The fixed TrureTuring declaration gives a negative answer for the universal-input finite-morphism formulation.",
+    "revision": "cacb5bc47ed4e284fe5dabe6e28daee6032d0431",
+    "sha256": "3a75854885dca82f929a67e5003501126fd9b4570b43123ac7b537cdb5808830"
+  },
+  "source_digest": "3a75854885dca82f929a67e5003501126fd9b4570b43123ac7b537cdb5808830",
+  "sources": {
+    "README.md": {
+      "sha256": "3a75854885dca82f929a67e5003501126fd9b4570b43123ac7b537cdb5808830"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nuniverse u\n\ndef Sahas2015.wordFactor {α : Type u} (w : ℕ → α) (n i : ℕ) : Fin n → α :=\n  fun j => w (i + j)\n\n/-- Every finite source word occurs as a contiguous factor. -/\ndef Sahas2015.UniversalInput {α : Type u} (w : ℕ → α) : Prop :=\n  ∀ v : List α, ∃ i : ℕ, List.ofFn (Sahas2015.wordFactor w v.length i) = v\n\n/-- Concatenation of finite codewords with unbounded cumulative lengths. -/\ndef Sahas2015.IsMorphicImage {α : Type u} (w : ℕ → α) (φ : α → List ℤ)\n    (y : ℕ → ℤ) : Prop :=\n  ∃ b : ℕ → ℕ,\n    b 0 = 0 ∧\n    Monotone b ∧\n    (∀ i : ℕ, b (i + 1) = b i + (φ (w i)).length) ∧\n    (∀ N : ℕ, ∃ i : ℕ, N < b i) ∧\n    (∀ (i j : ℕ) (h : j < (φ (w i)).length),\n      y (b i + j) = (φ (w i)).get ⟨j, h⟩)\n\ndef Sahas2015.factorSum (y : ℕ → ℤ) (n i : ℕ) : ℤ :=\n  ∑ j : Fin n, y (i + j)\n\ndef Sahas2015.sumSet (y : ℕ → ℤ) (n : ℕ) : Set ℤ :=\n  {z | ∃ i : ℕ, Sahas2015.factorSum y n i = z}\n\nnoncomputable def Sahas2015.additiveComplexity (y : ℕ → ℤ) (n : ℕ) : ℕ :=\n  (Sahas2015.sumSet y n).ncard\n\n/-- The first further question in A30, in the universal-input morphism formulation. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (α : Type u) (_ : Fintype α) (_ : Nonempty α)\n    (w : ℕ → α) (φ : α → List ℤ) (y : ℕ → ℤ),\n    Sahas2015.UniversalInput w ∧\n    Sahas2015.IsMorphicImage w φ y ∧\n    ∃ k : ℕ, 0 < k ∧ ∀ n : ℕ, 0 < n → Sahas2015.additiveComplexity y n = 2 * k\n",
+    "state": "preparing",
+    "target_digest": "d762414b93fd542aa9011c270361c24cac871e68a30eabaf4b4b1d7bc6010d87"
+  },
+  "target_id": "proposition"
+}

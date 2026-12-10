@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty list is included and occurs at any start. Position zero is allowed for all finite lists.",
+      "clause": "universal-input",
+      "conclusion": "The contiguous list recovered from the input must equal the whole specified finite list in order.",
+      "definitions": "List.ofFn applied to the length-m factor beginning at i lists the contiguous symbols w(i+j) for j in Fin m.",
+      "dependencies": "The definition uses the local wordFactor and List.ofFn. An enumeration is one witness to occurrence coverage.",
+      "hypotheses": "The source alphabet is finite and nonempty and the input is a one-sided word indexed by natural numbers.",
+      "nonvacuity": "Concatenating an enumeration of all finite words produces such an input over every nonempty finite alphabet.",
+      "quantifiers": "For each finite list over the chosen alphabet, there exists a natural start that may depend on that list.",
+      "scope_and_credit": "Banero supplied the enumeration construction as reported by Sahasrabudhe. The dossier registers every input with the occurrence property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-length list gives equal consecutive boundaries and no local indices. An all-empty image has bounded lengths and is excluded.",
+      "clause": "finite-codewords-and-infinite-output",
+      "conclusion": "The output agrees with the assigned codeword on every interval of consecutive boundaries. The intervals cover the natural positions.",
+      "definitions": "A morphism maps each input letter to a finite integer list. Concatenation uses its list lengths as boundary increments and its indexed entries as output symbols.",
+      "dependencies": "This clause uses integer lists, their natural lengths and their finite-index access. Monotonicity is stated explicitly in both formulations.",
+      "hypotheses": "The boundary sequence starts at zero, is nondecreasing, obeys the length recurrence, and is unbounded. Each local access has a proof that its index is in range.",
+      "nonvacuity": "A single source letter mapped to [0], with input and output constant and boundaries b(i)=i, satisfies every concatenation condition.",
+      "quantifiers": "One boundary sequence works for all source positions i. For each threshold N there is a boundary greater than N, and the symbol condition ranges over all valid (i,j).",
+      "scope_and_credit": "The paper shows a particular length-two code. The dossier supplies the larger finite-codeword scope, including erasure with infinite output.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one sums the single symbol at each start. The target only invokes lengths above zero, and the printed source indexing is shifted to start at zero.",
+      "clause": "contiguous-factor-sums",
+      "conclusion": "Membership is existence of a start giving that sum. Two starts with the same sum contribute one set element.",
+      "definitions": "The local sum uses Fin n for offsets from zero through n−1, and sumSet collects the resulting integer values.",
+      "dependencies": "Finite summation over Fin n and the set comprehension implement consecutive offsets and all starts directly.",
+      "hypotheses": "The output consists of integers and is defined at every natural position, including inside codewords and across boundaries.",
+      "nonvacuity": "At any positive length the start i=0 exists and yields an integer sum, so the sum set has an element.",
+      "quantifiers": "At each positive factor length n, the sum set ranges over every natural starting position i.",
+      "scope_and_credit": "Sahasrabudhe uses distinct sums of consecutive integer symbols in §2, crediting Ardal, Brown, Jungić and Sahasrabudhe for additive complexity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Duplicate sums are counted once. The infinite-set convention of Set.ncard does not affect a morphic output in the registered domain.",
+      "clause": "distinct-sum-cardinality",
+      "conclusion": "The finite output alphabet gives finitely many length-n factors and hence finitely many values of the sum. The natural cardinality is the ordinary finite count.",
+      "definitions": "Set.ncard counts distinct integer sums, matching the cardinality of S_n(y) in both language versions.",
+      "dependencies": "The count uses the local sumSet and Mathlib Set.ncard, with finiteness following from the morphism domain and complete output coverage.",
+      "hypotheses": "The finite source alphabet and finite lists give a finite union of codeword symbols. The infinite-concatenation conditions cover every position of y.",
+      "nonvacuity": "The factor at start zero has a sum for every positive length, and the finite sum set therefore has positive cardinality.",
+      "quantifiers": "For a fixed output y and each length n, cardinality is taken after collecting sums over all natural starts.",
+      "scope_and_credit": "This is the paper’s additive complexity measure. The distinct composition vectors defined earlier in §2 are a separate statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive half-value excludes zero complexity and n=1 participates. The target does not impose an equality at length zero.",
+      "clause": "registered-even-existence",
+      "conclusion": "The question freezes the affirmative existence proposition. The fixed TrureTuring result asserts its negation via the universal obstruction.",
+      "definitions": "An even value is expressed as 2*k with k a positive natural number, and complexity is the cardinality of distinct contiguous factor sums.",
+      "dependencies": "The frozen proposition depends on Mathlib and the local definitions. The external result is cited separately as a disproof of the frozen proposition.",
+      "hypotheses": "The two substantive predicates on these witnesses are UniversalInput w and IsMorphicImage w φ y with the displayed finite nonempty domains.",
+      "nonvacuity": "A universal constant input and one-symbol codeword satisfy all structural hypotheses. The positive even equality is the additional existence condition under review.",
+      "quantifiers": "The target existentially chooses α, its finiteness and nonemptiness witnesses, w, φ, y and a single k. Its equality holds for every natural n with 0 < n.",
+      "scope_and_credit": "Julian Sahasrabudhe asked the method question in §5. Theorem 2 uses generalized Sturmian words, and TrureTuring resolves this registered morphism interpretation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "66c9c51a5e43a121b60083689d88a66e3daf562410ee8896a761f6aa4727af7f",
+  "repository": "lean4human/L4H-20261210-112404-FB0F-SahasrabudheUniversalMorphismEvenAdditiveComplexity",
+  "reviewer_operation": "site-review-2YfG5yJTTLIR12ZHkSZbUs8oQdIr_86Jl9dTi4qdECg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README quotes the full first §5 question and explicitly fixes its registered universal-input finite-morphism interpretation from the TrureTuring dossier. The clause pairs account for every finite source word, the finite integer codewords and infinite concatenation, every contiguous factor sum, distinct-sum cardinality, and a common positive even value at all positive lengths. The paper’s §2 definition, its §5 first paragraph and the registered scope support those obligations. Theorem 2 answers recurrent existence by a different construction, and the second §5 question asks about the shifted Sturmian family as a separate item.",
+  "source_digest": "3a75854885dca82f929a67e5003501126fd9b4570b43123ac7b537cdb5808830",
+  "target_id": "proposition"
+}
